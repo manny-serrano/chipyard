@@ -56,9 +56,32 @@ class FIFOrderIntMegaBoomV3Config extends Config(
   new WithFIFOrder(enableInt = true, enableFp = false) ++
   new MegaBoomV3Config)
 
-// FIFOrder: MegaBoom with only the floating-point issue unit opted in (R@D 4, AR@D 4, LDTail 4).
+// FIFOrder: MegaBoom with only the floating-point issue unit opted in (R@D 4, AR@D 4, LDTail 4, conventional 20).
 class FIFOrderFpMegaBoomV3Config extends Config(
   new WithFIFOrder(enableInt = false, enableFp = true) ++
+  new MegaBoomV3Config)
+
+// FP-only MegaBoom depth sweep. The four numbers are R@D / AR@D / LDTail / conventional.
+// They sum to the baseline 32 FP entries. Integer issue stays off.
+// Chipyard splits CONFIG on '_', so the depths are separated by 'x'.
+class FIFOrderFp4x4x4x20 extends Config(
+  new WithFIFOrder(enableInt = false, enableFp = true) ++
+  new MegaBoomV3Config)
+
+class FIFOrderFp8x4x4x16 extends Config(
+  new boom.v3.common.WithFpFIFOrder(rdDepth = 8, ardDepth = 4, ldTailDepth = 4) ++
+  new MegaBoomV3Config)
+
+class FIFOrderFp8x6x6x12 extends Config(
+  new boom.v3.common.WithFpFIFOrder(rdDepth = 8, ardDepth = 6, ldTailDepth = 6) ++
+  new MegaBoomV3Config)
+
+class FIFOrderFp6x4x10x12 extends Config(
+  new boom.v3.common.WithFpFIFOrder(rdDepth = 6, ardDepth = 4, ldTailDepth = 10) ++
+  new MegaBoomV3Config)
+
+class FIFOrderFp8x4x8x12 extends Config(
+  new boom.v3.common.WithFpFIFOrder(rdDepth = 8, ardDepth = 4, ldTailDepth = 8) ++
   new MegaBoomV3Config)
 
 // FIFOrder: MegaBoom with both the integer and floating-point issue units opted in.
