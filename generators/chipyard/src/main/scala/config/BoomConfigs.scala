@@ -84,6 +84,12 @@ class FIFOrderFp8x4x8x12 extends Config(
   new boom.v3.common.WithFpFIFOrder(rdDepth = 8, ardDepth = 4, ldTailDepth = 8) ++
   new MegaBoomV3Config)
 
+// 6/4/10/12 with a full FIFO spilling into the conventional window.
+// Chipyard splits CONFIG on '_', so this is not FIFOrderFpFallback_6_4_10_12.
+class FIFOrderFpFallback6x4x10x12 extends Config(
+  new boom.v3.common.WithFpFIFOrder(rdDepth = 6, ardDepth = 4, ldTailDepth = 10, fallback = true) ++
+  new MegaBoomV3Config)
+
 // FIFOrder: MegaBoom with both the integer and floating-point issue units opted in.
 class FIFOrderComboMegaBoomV3Config extends Config(
   new WithFIFOrder(enableInt = true, enableFp = true) ++
