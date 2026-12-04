@@ -95,6 +95,24 @@ class FIFOrderComboMegaBoomV3Config extends Config(
   new WithFIFOrder(enableInt = true, enableFp = true) ++
   new MegaBoomV3Config)
 
+// FIFOrder: INT 6/6/6/22 (defaults) plus FP 6/4/10/12 with FP fallback to the
+// conventional window, the FP setting NOTES-fiforder.md measures.
+class FIFOrderComboFpFallback6x4x10x12 extends Config(
+  new boom.v3.common.WithFpFIFOrder(rdDepth = 6, ardDepth = 4, ldTailDepth = 10, fallback = true) ++
+  new WithFIFOrder(enableInt = true, enableFp = true) ++
+  new MegaBoomV3Config)
+
+// FIFOrder: INT-only 6/6/6/22 with INT fallback to the conventional window.
+class FIFOrderIntFallbackMegaBoomV3Config extends Config(
+  new boom.v3.common.WithIntFIFOrder(rdDepth = 6, ardDepth = 6, ldTailDepth = 6, fallback = true) ++
+  new MegaBoomV3Config)
+
+// FIFOrder: INT 6/6/6/22 with INT fallback plus FP 6/4/10/12 with FP fallback.
+class FIFOrderComboFallback6x4x10x12 extends Config(
+  new boom.v3.common.WithIntFIFOrder(rdDepth = 6, ardDepth = 6, ldTailDepth = 6, fallback = true) ++
+  new boom.v3.common.WithFpFIFOrder(rdDepth = 6, ardDepth = 4, ldTailDepth = 10, fallback = true) ++
+  new MegaBoomV3Config)
+
 class DualSmallBoomV3Config extends Config(
   new boom.v3.common.WithNSmallBooms(2) ++                          // 2 boom cores
   new chipyard.config.AbstractConfig)
